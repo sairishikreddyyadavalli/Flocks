@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 158 100% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 158 100% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 158 100% 10%;
+    --primary: 68 90% 70%;
+    --primary-foreground: 158 100% 10%;
+    --secondary: 158 20% 90%;
+    --secondary-foreground: 158 100% 10%;
+    --muted: 158 15% 92%;
+    --muted-foreground: 158 25% 35%;
+    --accent: 169 100% 16%;
+    --accent-foreground: 48 100% 99%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 48 100% 99%;
+    --border: 169 20% 86%;
+    --input: 169 20% 85%;
+    --ring: 169 100% 16%;
+    --radius: 0.75rem;
+    --primary-text: 169 100% 16%;
+    --gradient-primary: linear-gradient(135deg, hsl(68 80% 55%), hsl(68 90% 70%));
+    --shadow-subtle: 0 2px 8px hsl(158 100% 10% / 0.06);
+    --shadow-medium: 0 4px 16px hsl(158 100% 10% / 0.1);
+    --shadow-strong: 0 8px 32px hsl(158 100% 10% / 0.15);
+  }
+
+  .dark {
+    --background: 169 75% 6%;
+    --foreground: 0 0% 98%;
+    --card: 169 65% 10%;
+    --card-foreground: 0 0% 98%;
+    --popover: 169 65% 10%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 68 90% 65%;
+    --primary-foreground: 169 100% 8%;
+    --secondary: 169 55% 14%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 169 50% 13%;
+    --muted-foreground: 169 28% 68%;
+    --accent: 169 100% 16%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 68% 52%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 169 50% 18%;
+    --input: 169 50% 15%;
+    --ring: 68 90% 65%;
+    --primary-text: 68 90% 65%;
+    --gradient-primary: linear-gradient(135deg, hsl(68 80% 55%), hsl(68 90% 65%));
+    --shadow-subtle: 0 2px 8px hsl(0 0% 0% / 0.5);
+    --shadow-medium: 0 4px 16px hsl(0 0% 0% / 0.6);
+    --shadow-strong: 0 8px 32px hsl(0 0% 0% / 0.7);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+.dark [data-slot='card'] {
+  box-shadow: 0 1px 3px #0006;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.dark [data-slot='card']:hover {
+  box-shadow: 0 6px 22px #00000080, 0 0 20px #e5f76d1a;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 9999px;
+}
